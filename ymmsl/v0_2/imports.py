@@ -113,7 +113,7 @@ class ImportStatement:
         parts = text.split()
 
         if len(parts) > 0 and parts[0] != "from":
-            raise RuntimeError(
+            raise yatiml.RecognitionError(
                 f'Import statement "{text}" does not start with "from".\n' + help_text
             )
 
@@ -121,14 +121,14 @@ class ImportStatement:
             module = parts[1]
 
         if len(parts) > 2 and parts[2] != "import":
-            raise RuntimeError(
+            raise yatiml.RecognitionError(
                 f'Import statement "{text}" does not have "import" part.\n' + help_text
             )
 
         if len(parts) > 3:
             kind = parts[3]
         else:
-            raise RuntimeError(
+            raise yatiml.RecognitionError(
                 f'Import statement "{text}" does not specify which kind of thing'
                 " to import.\n" + help_text
             )
@@ -136,13 +136,13 @@ class ImportStatement:
         if len(parts) > 4:
             name = parts[4]
         else:
-            raise RuntimeError(
+            raise yatiml.RecognitionError(
                 f'Import statement "{text}" does not specify the name of the thing'
                 " to import.\n" + help_text
             )
 
         if len(parts) > 5:
-            raise RuntimeError(
+            raise yatiml.RecognitionError(
                 f'Extra text found at end of import statement "{text}".\n' + help_text
             )
 
