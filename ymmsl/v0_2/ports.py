@@ -448,17 +448,15 @@ class Ports:
 
         attrs: _PortsAttrs = OrderedDict()
         add_ports(attrs, Operator.F_INIT, "f_init", Timeline(""))
+        add_ports(attrs, Operator.O_I, "o_i", Timeline(""))
+        add_ports(attrs, Operator.S, "s", Timeline(""))
 
         timelines = [p.timeline for p in self._ports.values() if p.timeline != ""]
-        if not timelines:
-            add_ports(attrs, Operator.O_I, "o_i", Timeline(""))
-            add_ports(attrs, Operator.S, "s", Timeline(""))
-        else:
-            for timeline in unique(timelines):
-                timeline_attrs: _PortsSubAttrs = OrderedDict()
-                add_ports(timeline_attrs, Operator.O_I, "o_i", timeline)
-                add_ports(timeline_attrs, Operator.S, "s", timeline)
-                attrs[f"timeline {timeline}"] = timeline_attrs
+        for timeline in unique(timelines):
+            timeline_attrs: _PortsSubAttrs = OrderedDict()
+            add_ports(timeline_attrs, Operator.O_I, "o_i", timeline)
+            add_ports(timeline_attrs, Operator.S, "s", timeline)
+            attrs[f"timeline {timeline}"] = timeline_attrs
 
         add_ports(attrs, Operator.O_F, "o_f", Timeline(""))
         return attrs
