@@ -11,6 +11,13 @@ def test_invalid_version() -> None:
         ymmsl.load("ymmsl_version: v0_1")
 
 
+def test_malformed_import_is_recognition_error() -> None:
+    """Regression test: this raised a plain RuntimeError, see muscle3#392"""
+    text = "ymmsl_version: v0.2\nimports:\n- from ttb_example.reactor import reactor\n"
+    with pytest.raises(yatiml.RecognitionError, match="does not specify the name"):
+        ymmsl.load(text)
+
+
 def test_component_description_trailing_whitespace() -> None:
     """Regression test
 

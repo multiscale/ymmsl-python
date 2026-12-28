@@ -42,43 +42,48 @@ def test_save_import_statement() -> None:
 
 
 def test_load_invalid_import1(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("frim nlesc.examples import implementation example")
 
 
 def test_load_invalid_import2(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from nlesc,examples import implementation example")
 
 
 def test_load_invalid_import3(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from nlesc.examples ompirt implementation example")
 
 
 def test_load_invalid_import4(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from nlesc.examples import impelmentation example")
 
 
 def test_load_invalid_import5(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from nlesc.examples import implementation 123example")
 
 
 def test_load_invalid_import6(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from nlesc.examples[1] import implementation example")
 
 
 def test_load_invalid_import7(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from a.b import example")
 
 
 def test_load_invalid_import8(load_import: LoadImport) -> None:
-    with pytest.raises(RuntimeError):
+    with pytest.raises(yatiml.RecognitionError):
         load_import("from a.b import implementation")
+
+
+def test_load_invalid_import9(load_import: LoadImport) -> None:
+    with pytest.raises(yatiml.RecognitionError):
+        load_import("from a.b import implementation example extra")
 
 
 def test_module_path() -> None:
