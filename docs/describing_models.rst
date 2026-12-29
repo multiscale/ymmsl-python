@@ -247,15 +247,15 @@ a different subtimeline than the ports connecting to ``micro2``:
    side by side beneath it, each with its own pair of ports, one leading to ``micro1``
    and the other to ``micro2``.
 
-You can also mix annotated and unannotated ports. Put the ``o_i`` and ``s`` ports
-on the component's own timeline directly under ``ports``, alongside any
-``timeline <name>:`` blocks for named sub-timelines.
-
 A named sub-timeline is written as the component name, a period, and the annotation.
 Here, ``macro``'s first pair of O_I and S ports is on timeline ``macro.tl1`` and its
 second pair on ``macro.tl2``, which puts ``micro1`` on ``macro.tl1:micro1`` and
 ``micro2`` on ``macro.tl2:micro2``. A timeline annotation must be a single name without
 periods, so ``timeline tl1:`` is fine but ``timeline sub.tl1:`` is not.
+
+You can also mix annotated and unannotated ports. Put the ``o_i`` and ``s`` ports
+on the component's own timeline directly under ``ports``, alongside any
+``timeline <name>:`` blocks for named sub-timelines.
 
 Matching timelines
 ^^^^^^^^^^^^^^^^^^^
