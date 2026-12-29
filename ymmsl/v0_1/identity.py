@@ -253,7 +253,8 @@ class Reference(yatiml.String):
     def without_trailing_ints(self) -> "Reference":
         """Returns a copy of this Reference with trailing ints removed.
 
-        Examples:
+        Examples::
+
             a.b.c[1][2] -> a.b.c
             a[1].b.c -> a[1].b.c
             a.b.c -> a.b.c
