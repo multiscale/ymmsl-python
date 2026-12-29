@@ -328,6 +328,18 @@ def test_dump_ports_with_timelines() -> None:
     )
 
 
+def test_round_trip_ports_with_mixed_timelines() -> None:
+    load = yatiml.load_function(Ports, Port, Operator, Timeline)
+    dumps = yatiml.dumps_function(Ports, Port, Operator, Timeline)
+    text = "o_i: main_out\ns: main_in\ntimeline fast:\n  o_i: fast_out\n  s: fast_in\n"
+
+    ports = load(text)
+    dumped = dumps(ports)
+
+    assert dumped == text
+    assert dict(load(dumped).items()) == dict(ports.items())
+
+
 def test_sending_receiving_port_names() -> None:
     p = Ports("a", "b c", "d e", "f")
 
