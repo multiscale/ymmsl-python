@@ -254,10 +254,12 @@ class Reference(yatiml.String):
         """Returns a copy of this Reference with trailing ints removed.
 
         Examples:
-            a.b.c[1][2] -> a.b.c
-            a[1].b.c -> a[1].b.c
-            a.b.c -> a.b.c
-            a[1].b.c[2] -> a[1].b.c
+            .. code-block:: text
+
+                a.b.c[1][2] -> a.b.c
+                a[1].b.c -> a[1].b.c
+                a.b.c -> a.b.c
+                a[1].b.c[2] -> a[1].b.c
         """
         i = len(self._parts) - 1
         while i > 0 and isinstance(self._parts[i], int):
